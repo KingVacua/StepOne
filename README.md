@@ -2,11 +2,11 @@
 
 This repository keeps GitHub workflow files correct.
 
-- `scripts/check_workflows.py` checks every file in `.github/workflows/` against eight rules (P1 to P8). It prints one line for each problem, then a count. It exits 1 when it finds a problem, and 0 when the files are clean.
+- `scripts/check_workflows.py` checks every file in `.github/workflows/` against nine rules (P1 to P9). It prints one line for each problem, then a count. It exits 1 when it finds a problem, and 0 when the files are clean.
 - `plans/knowledge/ci-causes.md` keeps one entry for each live CI break: the cause, the evidence, and the rule that stops it coming back.
 - `.github/workflows/workflow-check.yml` runs the checker on a pull request and on a push to `main` when a workflow file changes.
 
-## The eight rules
+## The nine rules
 
 The checker looks for these mistakes:
 
@@ -18,6 +18,7 @@ The checker looks for these mistakes:
 - **P6** A test job must run where its package is importable.
 - **P7** A `paths:` filter must include the test files it gates.
 - **P8** A step that needs a token must fail when the token is empty.
+- **P9** A change that touches only `.github/workflows/**` must start a job on a pull request and on a direct push to `main`.
 
 ## Run it
 
