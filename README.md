@@ -6,6 +6,21 @@ This repository keeps GitHub workflow files correct.
 - `plans/knowledge/ci-causes.md` keeps one entry for each live CI break: the cause, the evidence, and the rule that stops it coming back.
 - `.github/workflows/workflow-check.yml` runs the checker on a pull request and on a push to `main` when a workflow file changes.
 
+## The eight rules
+
+The checker looks for these mistakes:
+
+- **P1** A check must match a marker, not exact content text.
+- **P2** Every `uses:` action must be pinned to a full 40-character commit SHA.
+- **P3** Every pip requirement must be pinned with `==`.
+- **P4** Every shell script a workflow runs must be mode 100755 in git.
+- **P5** A later step that needs an earlier step must check that it ran.
+- **P6** A test job must run where its package is importable.
+- **P7** A `paths:` filter must include the test files it gates.
+- **P8** A step that needs a token must fail when the token is empty.
+
+## Run it
+
 The checker needs Python 3 only. It uses no other package.
 
 ```bash
