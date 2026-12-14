@@ -407,7 +407,7 @@ def check_p3(doc):
                     k += 1
                     continue
                 line = line_in_block(doc, spath, tok)
-                name = re.split(r"[<>=!~\[", tok)[0]
+                name = re.split(r"[<>=!~\[]", tok)[0]
                 if re.search(r"[<>=!~]", tok):
                     out.append(
                         (
