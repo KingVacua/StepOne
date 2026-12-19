@@ -7,6 +7,9 @@ Usage:
 Output: one line per finding, `repo/file.yml:line: P<n> what is wrong and how to
 fix it`, then a count. Exit 1 when there are findings, 0 when clean.
 
+Input limits: workflow files over 1 MiB are refused, and finding text over
+300 characters is truncated.
+
 Rules:
     P1 A check must match a marker, not exact content text.
     P2 Every `uses:` action must be pinned to a full 40-character commit SHA.
