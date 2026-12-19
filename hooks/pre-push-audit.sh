@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # ─────────────────────────────────────────────────────────────────────────────
-#  VacuaInterval · Pre-Push Audit Gate  v1.0.0
+#  VacuaInterval · Pre-Push Audit Gate  v1.1.0
 #
 #  A Git pre-push hook that refuses to let a push through until the repository
 #  passes a six-point audit:
@@ -33,7 +33,7 @@
 
 set -uo pipefail
 
-VERSION="1.0.0"
+VERSION="1.1.0"
 
 # ── Configuration defaults (override via .pre-push-audit.conf) ───────────────
 BLOCK_CONFLICTS=1     # block push on unmerged paths / conflict markers
