@@ -50,6 +50,6 @@ Both pass after the fixes: 29 tests OK and `0 findings`.
 
 - New safety bounds: workflow files over 1 MiB are refused, and finding text is truncated at 300 characters. Confirm or adjust these caps.
 - No threshold, timeout or gate in the shared hook was changed.
-- `.github/workflows/workflow-check.yml` still triggers only on `.github/workflows/**` changes and runs only `scripts/check_workflows.py .`. A change to `scripts/check_workflows.py`, `hooks/pre-push-audit.sh`, `install.sh` or `tests/test_hardening.py` starts no CI job. Decide whether to widen the path filters and add the tests to that workflow.
+- Follow-up: `.github/workflows/workflow-check.yml` now triggers on `.github/workflows/**`, `scripts/**`, `hooks/**`, `tests/**`, `install.sh` and `requirements*.txt`, also supports `workflow_dispatch`, and runs both the checker and the test suite in the `check` job with a 10 minute timeout. `tests/test_workflow_check.py` guards these settings.
 - Finding a duplicate step id is now a P5 finding and wrong-type or empty workflow input is a plain `Error:` exit 1. This does not change P1-P9 thresholds.
 - Finding 3 from the `db-hygiene-audit` chat (syncing shared hook copies across repositories) belongs to the `pre-push-audit` chat, not this repository.
