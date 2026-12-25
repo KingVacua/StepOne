@@ -41,3 +41,13 @@ Evidence: check runs for pull request head `170d49b` returned `total_count: 0`; 
 Fix: widen both `pull_request.paths` and `push.paths` to include `.github/workflows/**`, `.github/workflows/workflow-check.yml`, `scripts/**`, `hooks/**`, `tests/**`, `install.sh` and `requirements*.txt`. Add `workflow_dispatch`. Keep the job name `check`, set `timeout-minutes: 10`, keep `permissions: contents: read` and the existing concurrency group, and pin `actions/checkout` to its full commit SHA. Add one step for `python3 scripts/check_workflows.py .` and one for `python3 -m unittest discover -s tests -p 'test_*.py'`. Add `tests/test_workflow_check.py` to read the workflow and fail when the trigger paths, checker step or test step disappear. A PR touching `scripts/` ran the job green, a deliberate unpinned-action workflow made it red, and the revert made it green again.
 
 Rule (K-14): a workflow that checks code must also trigger on the files it checks and on its own file, on both pull requests and pushes to main, and it must run the tests that guard it. Add a test that reads the workflow and fails when the trigger paths or guarded steps go missing.
+
+## 2026-12-25 - concurrency group keyed on the commit id cancelled nothing (K-104) - StepOne
+
+Cause (K-104): `.github/workflows/workflow-check.yml` set `group: ${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}` with `cancel-in-progress: true`. A new commit makes a new group, so an old pull request run was never cancelled and kept burning minutes after a new push. P74 requires the commit id in a ref-keyed group when `cancel-in-progress` is true, so the shape passed every rule and looked like cancellation was on.
+
+Evidence: the P95 survey (`KingVacua/pre-push-audit` `docs/repo-process-audit.md`) listed 24 workflows across 15 repositories with this group, including this workflow; the yaml on main on 2026-12-25 showed the sha group with `cancel-in-progress: true`; the job only has `permissions: contents: read`.
+
+Fix: use `group: ${{ github.workflow }}-${{ github.ref }}` with `cancel-in-progress: ${{ github.event_name == 'pull_request' }}`. A new pull request push cancels the stale run on the same ref; a push to `main` or `workflow_dispatch` never cancels a run, so every main commit keeps its result. The job, its trigger paths, its steps and its checker all stay unchanged. Add `AGENTS.md` with the process rules and the local commands.
+
+Rule (K-104): cancel stale runs with a workflow-and-ref group and `cancel-in-progress: ${{ github.event_name == 'pull_request' }}` on a read-only job; never put `github.sha` in the group together with `cancel-in-progress: true`, and never cancel a required check on `main`.
